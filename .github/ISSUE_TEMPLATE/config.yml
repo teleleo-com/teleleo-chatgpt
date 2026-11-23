@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Teleleo support
+    url: https://teleleo.com/pages/contact-us
+    about: Questions about your account, modem, SIM card or subscription. You can also write to support@teleleo.com.
+  - name: Security report
+    url: https://github.com/teleleo-com/teleleo-chatgpt/blob/main/SECURITY.md
+    about: Report a vulnerability privately, not in a public issue.

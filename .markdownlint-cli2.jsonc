@@ -1,0 +1,11 @@
+{
+  // https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+  "config": {
+    "default": true,
+    "MD013": false, // line length: prose is not wrapped
+    "MD033": { "allowed_elements": ["p", "img", "a", "br"] },
+    "MD041": false, // SKILL.md files start with YAML frontmatter, the README with a logo
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**", "dist/**"],
+}

@@ -1,0 +1,50 @@
+name: Bug report
+description: The plugin does something wrong in ChatGPT, or the package fails to validate or build.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste SMS text, phone numbers, access tokens or other personal data into an issue. Replace them with placeholders.
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: The version in plugin.json, or the one ChatGPT shows for Teleleo.
+      placeholder: 1.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Connecting and signing in
+        - Reading SMS, calls or modems
+        - Sending or replying to SMS
+        - Contacts
+        - Listing text or starter prompts
+        - Validation, build or release scripts
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What you asked
+      description: The prompt you gave ChatGPT, or the command you ran.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include the tool calls ChatGPT showed and any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
