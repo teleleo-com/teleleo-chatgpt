@@ -93,7 +93,8 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Every SMS, reply and scheduled SMS is now shown as a preview and sent only after you confirm it in a separate message. ChatGPT explains Teleleo's sending rules, such as one recipient per SMS and no forwarding of one-time codes, and points to the dashboard for bulk SMS."
+        "countries": [],
+        "release_notes": "Every SMS, reply and scheduled SMS is now shown as a preview and sent only after you confirm it in a separate message. ChatGPT explains Teleleo's sending rules, such as one recipient per SMS, and points to the dashboard for bulk SMS."
       }
     }
   }

@@ -10,7 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [1.1.0] - 2026-11-23
 
-Every SMS, reply and scheduled SMS is now shown as a preview and sent only after you confirm it in a separate message. ChatGPT explains Teleleo's sending rules, such as one recipient per SMS and no forwarding of one-time codes, and points to the dashboard for bulk SMS.
+Every SMS, reply and scheduled SMS is now shown as a preview and sent only after you confirm it in a separate message. ChatGPT explains Teleleo's sending rules, such as one recipient per SMS, and points to the dashboard for bulk SMS.
 
 ### Changed
 
@@ -26,6 +26,7 @@ Every SMS, reply and scheduled SMS is now shown as a preview and sent only after
 
 ### Added
 
+- Availability in every country where ChatGPT offers plugins (`publication.countries` is empty).
 - Validation against the Agent Plugins schemas and the OpenAI submission rules, a reproducible build of the upload ZIP, and GitHub workflows for checks and releases.
 
 ## [1.0.3] - 2026-11-23
