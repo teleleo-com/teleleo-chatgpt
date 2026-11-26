@@ -62,6 +62,7 @@ ChatGPT picks the tool from your request; you never call them by name.
 | `teleleo_list_sms_threads`              | SMS conversations, one per phone number             |
 | `teleleo_list_calls`                    | The call log                                        |
 | `teleleo_get_call`                      | One call                                            |
+| `teleleo_get_call_transcript`           | What was said in a call, when transcription is on   |
 | `teleleo_list_contacts`                 | Contacts, with search by name, phone or email       |
 | `teleleo_get_contact`                   | One contact                                         |
 | `teleleo_list_contact_groups`           | Contact groups                                      |

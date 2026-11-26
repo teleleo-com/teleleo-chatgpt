@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+### Added
+
+- `teleleo_get_call_transcript` in the tool table and the validator. The Teleleo MCP server now returns what was said in a call when call transcription is on for the account.
+
 ## [1.1.0] - 2026-11-23
 
 Every SMS, reply and scheduled SMS is now shown as a preview and sent only after you confirm it in a separate message. ChatGPT explains Teleleo's sending rules, such as one recipient per SMS and no forwarding of one-time codes, and points to the dashboard for bulk SMS.

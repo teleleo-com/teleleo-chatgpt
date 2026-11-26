@@ -16,7 +16,7 @@ import { parse as parseYaml } from 'yaml';
 const repository = fileURLToPath(new URL('..', import.meta.url));
 const root = path.resolve(process.argv[2] ?? repository);
 
-// The tools of https://mcp.teleleo.com/mcp, as listed on https://teleleo.com/pages/mcp.
+// The tools that https://mcp.teleleo.com/mcp returns in tools/list.
 const READ_TOOLS = [
   'teleleo_list_modems',
   'teleleo_get_modem',
@@ -28,6 +28,7 @@ const READ_TOOLS = [
   'teleleo_list_sms_threads',
   'teleleo_list_calls',
   'teleleo_get_call',
+  'teleleo_get_call_transcript',
   'teleleo_list_contacts',
   'teleleo_get_contact',
   'teleleo_list_contact_groups',
