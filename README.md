@@ -13,7 +13,6 @@ The plugin is a thin package: listing metadata, two skills that teach ChatGPT ho
 
 - "Which of my Teleleo modems are online?"
 - "Show my latest texts and missed calls."
-- "Did a verification code arrive in the last 10 minutes?"
 - "Find my conversation with +44 7700 900123."
 - "Help me reply to the latest text on my work SIM."
 - "Text Anna that I am running 10 minutes late."
