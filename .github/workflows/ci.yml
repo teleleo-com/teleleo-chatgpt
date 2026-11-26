@@ -40,8 +40,13 @@ jobs:
           sha256sum dist/*.zip > first.sha256
           npm run build > /dev/null
           sha256sum --check first.sha256
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - name: Upload the ZIP
+        # A convenience copy; the Release workflow publishes the ZIP. A full artifact
+        # storage quota in the organization must not fail the checks above.
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           path: dist/teleleo-chatgpt-plugin-*.zip
           archive: false
           if-no-files-found: error
+          retention-days: 30
