@@ -56,8 +56,35 @@ const FORBIDDEN_KEYS = new Set([
   'client_secret',
 ]);
 
+// Texts that people see in the plugin directory and the dashboard describe what the plugin does.
+// Plugin guidelines 1.3 forbid advertising pricing, subscriptions, trials and promotions. The
+// listing also leaves out one-time codes and bulk sending.
+const LISTING_WORDING = [
+  [
+    /\b(prices?|pricing|subscriptions?|trials?|free|discounts?|promos?|promotions?|offers?)\b|[£$€]/i,
+    'must not mention pricing, subscriptions, trials or promotions (plugin guidelines 1.3)',
+  ],
+  [
+    /one-time|\bOTPs?\b|verification codes?|\bMFA\b|\b2FA\b/i,
+    'must not mention one-time or verification codes',
+  ],
+  [/\bbulk\b|\bmass\b|\bcampaigns?\b|several (contacts|recipients)/i, 'must not mention bulk sending'],
+];
+
 const errors = [];
 const fail = (where, message) => errors.push(`${where}: ${message}`);
+
+function checkWording(where, value) {
+  const texts = Array.isArray(value) ? value : [value];
+  texts.forEach((text, i) => {
+    if (typeof text !== 'string') return;
+    const at = Array.isArray(value) ? `${where}[${i}]` : where;
+    for (const [pattern, message] of LISTING_WORDING) {
+      const match = text.match(pattern);
+      if (match) fail(at, `${message}: "${match[0]}"`);
+    }
+  });
+}
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isText = (value) => typeof value === 'string' && value.trim().length > 0;
@@ -189,6 +216,7 @@ async function checkManifest(manifest, serverCount) {
   }
   if (!SEMVER.test(manifest.version ?? '')) fail(`${where} version`, 'must be a semantic version');
   checkText(`${where} description`, manifest.description, 4000);
+  checkWording(`${where} description`, manifest.description);
   if (!isObject(manifest.author)) fail(`${where} author`, 'is required');
   else {
     checkText(`${where} author.name`, manifest.author.name, 120);
@@ -254,6 +282,9 @@ async function checkManifest(manifest, serverCount) {
         if (new Set(prompts).size !== prompts.length) fail(`${at}.defaultPrompt`, 'prompts must be unique');
       }
     }
+    for (const key of ['shortDescription', 'longDescription', 'capabilities', 'defaultPrompt']) {
+      checkWording(`${at}.${key}`, ui[key]);
+    }
     checkColor(`${at}.brandColor`, ui.brandColor, '#FFFFFF');
     checkColor(`${at}.brandColorDark`, ui.brandColorDark, '#212121');
     await checkImage(`${at}.logo`, ui.logo, { required: true });
@@ -293,6 +324,7 @@ async function checkManifest(manifest, serverCount) {
     checkKnownKeys(at, publication, ['countries', 'release_notes', 'translations']);
     if (publication.release_notes !== undefined && publication.release_notes !== null) {
       checkText(`${at}.release_notes`, publication.release_notes, 4000);
+      checkWording(`${at}.release_notes`, publication.release_notes);
     }
     if (publication.countries !== undefined) {
       if (!Array.isArray(publication.countries) || publication.countries.some((c) => !/^[A-Z]{2}$/.test(c))) {
@@ -307,6 +339,8 @@ async function checkManifest(manifest, serverCount) {
           checkKnownKeys(`${at}.translations.${locale}`, entry, ['subtitle', 'description']);
           checkText(`${at}.translations.${locale}.subtitle`, entry.subtitle, 30, { required: false });
           checkText(`${at}.translations.${locale}.description`, entry.description, 4000, { required: false });
+          checkWording(`${at}.translations.${locale}.subtitle`, entry.subtitle);
+          checkWording(`${at}.translations.${locale}.description`, entry.description);
         }
       }
     }
@@ -440,6 +474,8 @@ async function checkSkills() {
       fail(`${file} name`, 'must be lowercase letters, numbers and single hyphens, at most 64 characters');
     }
     checkText(`${file} description`, frontmatter.description, 1024);
+    // The dashboard lists each skill with this description.
+    checkWording(`${file} description`, frontmatter.description);
     if (!isText(match[2])) fail(file, 'has no instructions after the frontmatter');
     for (const [, tool] of match[2].matchAll(/`(teleleo_[a-z_]+)`/g)) {
       if (!TOOLS.has(tool)) fail(file, `mentions unknown tool "${tool}"`);

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "teleleo",
   "version": "1.1.0",
-  "description": "Read and send SMS from the SIM card in your Teleleo modem, check missed calls, and see which modems are online.",
+  "description": "Ask about the calls, call transcripts and texts on your Teleleo line, reply by text from your own number, and check your Teleleo Modems.",
   "author": {
     "name": "Teleleo Limited",
     "email": "support@teleleo.com",
@@ -11,30 +11,31 @@
   "homepage": "https://teleleo.com/pages/mcp",
   "repository": "https://github.com/teleleo-com/teleleo-chatgpt",
   "license": "MIT",
-  "keywords": ["sms", "sim-card", "text-messages", "missed-calls", "modem", "mcp"],
+  "keywords": ["sms", "sim-card", "text-messages", "call-transcripts", "missed-calls", "modem", "mcp"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Teleleo",
-        "shortDescription": "Text from your own SIM card",
-        "longDescription": "Read and send SMS from the SIM card in your Teleleo modem, check missed calls, and see which modems are online. Connect your Teleleo account to read conversations, look up contacts, and check signal and data usage. If you allow sending when you sign in, you can text one recipient, reply to a message, schedule an SMS up to 7 days ahead, and create or update contacts. Before any SMS goes out, ChatGPT shows the sending SIM, the recipient and the exact text, and waits for your confirmation. Sending needs an online Teleleo modem with an active SIM card and a Teleleo subscription or trial.",
+        "shortDescription": "Calls, transcripts and texts",
+        "longDescription": "Ask about your Teleleo line: who called, what they said, and which texts need a reply. With Teleleo, the SIM card for your number sits in a Teleleo Modem. Calls and texts on that number reach your Teleleo account, and answered calls are transcribed, both sides.\n\nConnect your Teleleo account to read call transcripts, recent and missed calls, texts, conversations and contacts, and to check each modem's status, signal and data usage. If you allow sending when you sign in, ChatGPT can also reply by text from your own number, text a contact or a phone number, schedule a text up to 7 days ahead, and create or update contacts. Before any text goes out, ChatGPT shows the sending number, the recipient and the exact text, and sends it only after you confirm.\n\nChatGPT can't place or answer calls.",
         "developerName": "Teleleo Limited",
         "category": "Communication",
         "capabilities": [
-          "Read SMS and conversations",
-          "Send, reply to and schedule SMS",
-          "Check modem status, signal and data usage",
-          "View the call log",
-          "Find, create and update contacts"
+          "Read call transcripts, both sides",
+          "See recent and missed calls",
+          "Read texts and conversations",
+          "Reply to, send and schedule texts",
+          "Find, create and update contacts",
+          "Check modem status, signal and data usage"
         ],
         "websiteURL": "https://teleleo.com/pages/mcp",
         "supportURL": "https://teleleo.com/pages/contact-us",
         "privacyPolicyURL": "https://teleleo.com/pages/privacy-policy",
         "termsOfServiceURL": "https://teleleo.com/pages/terms-of-conditions",
         "defaultPrompt": [
-          "Which of my Teleleo modems are online?",
+          "What did customers call about today?",
           "Show my latest texts and missed calls.",
-          "Help me reply to the latest text on my work SIM."
+          "Which texts still need a reply?"
         ],
         "brandColor": "#2E9838",
         "logo": "./assets/teleleo.png",
@@ -94,7 +95,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Every SMS, reply and scheduled SMS is now shown as a preview and sent only after you confirm it in a separate message. ChatGPT explains Teleleo's sending rules, such as one recipient per SMS, and points to the dashboard for bulk SMS."
+        "release_notes": "Ask what customers called about: ChatGPT now reads call transcripts, both sides of every answered call. Every text, reply and scheduled text is shown as a preview first and sent only after you confirm it in a separate message."
       }
     }
   }

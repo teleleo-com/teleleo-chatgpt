@@ -5,18 +5,18 @@
 [![CI](https://github.com/teleleo-com/teleleo-chatgpt/actions/workflows/ci.yml/badge.svg)](https://github.com/teleleo-com/teleleo-chatgpt/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Teleleo gives you remote access to the SIM card in your Teleleo 4G USB modem: SMS, calls and contacts from anywhere. This plugin connects ChatGPT to your Teleleo account, so you can read and send SMS from your own number, check missed calls and see which modems are online, in plain words.
+With [Teleleo](https://ai.teleleo.com), the SIM card for your number sits in a Teleleo Modem: calls and texts on that number reach your Teleleo account, and answered calls are transcribed. This plugin connects ChatGPT to your Teleleo account, so you can ask what customers called about, read and send texts from your own number and check your modems, in plain words.
 
 The plugin is a thin package: listing metadata, two skills that teach ChatGPT how to use Teleleo safely, and the address of the [Teleleo MCP server](https://teleleo.com/pages/mcp), `https://mcp.teleleo.com/mcp`. The tools themselves run on that server.
 
 ## What you can ask
 
-- "Which of my Teleleo modems are online?"
+- "What did customers call about today?"
+- "Which texts still need a reply?"
 - "Show my latest texts and missed calls."
 - "Find my conversation with +44 7700 900123."
-- "Help me reply to the latest text on my work SIM."
 - "Text Anna that I am running 10 minutes late."
-- "How much data did my modem use this month?"
+- "Which of my Teleleo modems are online?"
 
 ## Get started
 

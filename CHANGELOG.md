@@ -4,15 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
-### Added
+## [1.1.0] - 2026-11-28
 
-- `teleleo_get_call_transcript` in the tool table and the validator. The Teleleo MCP server now returns what was said in a call when call transcription is on for the account.
-
-## [1.1.0] - 2026-11-23
-
-Every SMS, reply and scheduled SMS is now shown as a preview and sent only after you confirm it in a separate message. ChatGPT explains Teleleo's sending rules, such as one recipient per SMS, and points to the dashboard for bulk SMS.
+Ask what customers called about: ChatGPT now reads call transcripts, both sides of every answered call. Every text, reply and scheduled text is shown as a preview first and sent only after you confirm it in a separate message.
 
 ### Changed
+
+- The listing leads with calls and call transcripts, in the words of [ai.teleleo.com](https://ai.teleleo.com/integrations/chatgpt): new subtitle, description, capabilities and starter prompts. It no longer mentions subscriptions or trials, which the plugin guidelines (1.3) do not allow.
 
 - The package uses the Agent Plugins 1.0.0 layout: `plugin.json` and `mcp.json` at the root, with the OpenAI settings in `extensions.com.openai`. It replaces `.codex-plugin/plugin.json` and `.mcp.json`.
 - The `messaging` skill is rewritten: one confirmation flow for every outgoing SMS, clearer rules for choosing the SIM, and explanations of the limits the Teleleo server enforces.
@@ -26,8 +24,9 @@ Every SMS, reply and scheduled SMS is now shown as a preview and sent only after
 
 ### Added
 
+- Call transcripts: the `messaging` skill reads what was said on answered calls with `teleleo_get_call_transcript` and finds the texts that still need a reply.
 - Availability in every country where ChatGPT offers plugins (`publication.countries` is empty).
-- Validation against the Agent Plugins schemas and the OpenAI submission rules, a reproducible build of the upload ZIP, and GitHub workflows for checks and releases.
+- Validation against the Agent Plugins schemas and the OpenAI submission rules, including the wording of the listing, a reproducible build of the upload ZIP, and GitHub workflows for checks and releases.
 
 ## [1.0.3] - 2026-11-23
 
