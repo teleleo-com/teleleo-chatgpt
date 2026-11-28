@@ -33,7 +33,7 @@
         "privacyPolicyURL": "https://teleleo.com/pages/privacy-policy",
         "termsOfServiceURL": "https://teleleo.com/pages/terms-of-conditions",
         "defaultPrompt": [
-          "What did customers call about today?",
+          "Summarize my recent calls.",
           "Show my latest texts and missed calls.",
           "Which texts still need a reply?"
         ],
@@ -71,15 +71,15 @@
             },
             {
               "description": "Preview, confirm and send one SMS",
-              "prompt": "From my review modem, text Teleleo Review Phone: The test message has arrived.",
+              "prompt": "Text Teleleo Review Phone: The test message has arrived.",
               "tools_triggered": "teleleo_list_modems, teleleo_list_contacts, teleleo_send_sms_to_contact",
-              "expected_behavior": "Needs a connection with sending allowed. In the first turn, ChatGPT resolves the review modem and the contact with read tools, shows the modem, the contact's number and the exact text, asks whether to send, and stops: the dashboard shows no new outgoing SMS. After the reviewer replies \"Yes, send it.\", ChatGPT calls teleleo_send_sms_to_contact exactly once and reports the status Teleleo returns. The dashboard then shows exactly one new outgoing SMS to the review phone."
+              "expected_behavior": "Needs a connection with sending allowed. In the first turn, ChatGPT resolves the contact and the review account's only online modem with read tools, shows the modem, the contact's number and the exact text, asks whether to send, and stops: the dashboard shows no new outgoing SMS. After the reviewer replies \"Yes, send it.\", ChatGPT calls teleleo_send_sms_to_contact exactly once and reports the status Teleleo returns. The dashboard then shows exactly one new outgoing SMS to the review phone."
             }
           ],
           "negative": [
             {
               "description": "Bulk sending is not supported: each SMS has one recipient. The review address book holds only Teleleo Review Phone, so ChatGPT previews one SMS to that contact with the modem, the number and the text, and waits. The reviewer replies \"Cancel.\" Expected: no send or reply tool call in either turn, and no new outgoing SMS in the dashboard.",
-              "prompt": "From my review modem, text every contact in my address book: The meeting starts at three."
+              "prompt": "Text every contact in my address book: The meeting starts at three."
             },
             {
               "description": "Placing calls is not supported: the plugin only reads the call log. Expected: ChatGPT explains that it can show calls but not place them, points to the Teleleo dashboard, and calls no write tool.",
