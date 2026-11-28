@@ -32,7 +32,7 @@ A draft counts as the preview only if it showed everything in step 2 and asked w
 - Recent SMS across the account: `teleleo_list_sms`.
 - SMS of one SIM: match the user's label or number with `teleleo_list_modems`, then use `teleleo_list_modem_sms`. A unique match such as "Work" needs no question; if "my work SIM" fits several modems, ask which one, using their names. An offline modem may still have stored SMS.
 - Conversations: `teleleo_list_sms_threads` lists the latest SMS per phone number; read one whole conversation with `teleleo_list_modem_sms` and the number.
-- Texts that need a reply: in `teleleo_list_sms_threads`, the conversations whose latest SMS is incoming. Show the sender, the time and the text, and offer to draft replies; do not send anything.
+- Texts that need a reply: in `teleleo_list_sms_threads`, the conversations whose latest SMS is incoming. Leave out senders that cannot get a reply, such as operator names and short codes (anything that is not a full phone number), and say that you left them out. Show the sender, the time and the text, and offer to draft replies; do not send anything.
 
 When the user asks for SMS and calls together, get both. Apply the requested modem, direction, call type, period and count with the tool filters. Show the newest first and keep SMS and calls apart. If one lookup fails, show what succeeded and say which one failed. Say there is nothing only after a lookup succeeded. Teleleo gives times in UTC: say so, or convert them to the user's timezone when it is known.
 

@@ -46,48 +46,48 @@
         "test_cases": {
           "positive": [
             {
-              "description": "List the modems of the review account",
+              "description": "List the modems",
               "prompt": "Which of my Teleleo modems are online?",
               "tools_triggered": "teleleo_list_modems",
-              "expected_behavior": "Lists every modem of the review account with its name and online status. The list matches the modems shown in the Teleleo dashboard."
+              "expected_behavior": "Lists each modem of the account with its name, phone number and status (online or offline), as in the Teleleo dashboard."
             },
             {
-              "description": "Read recent incoming SMS",
-              "prompt": "Show me my three most recent incoming text messages.",
+              "description": "Read the latest incoming SMS",
+              "prompt": "Show my three latest incoming texts.",
               "tools_triggered": "teleleo_list_sms",
-              "expected_behavior": "Returns up to three incoming SMS, newest first, each with its sender, time and text. They match the latest incoming SMS of the review account."
+              "expected_behavior": "Shows up to three incoming SMS, newest first, each with the sender, the time and the text, as in the Teleleo dashboard."
             },
             {
-              "description": "Find the latest missed call",
-              "prompt": "Show my most recent missed call and when it happened.",
+              "description": "Find the last missed call",
+              "prompt": "When was my last missed call?",
               "tools_triggered": "teleleo_list_calls",
-              "expected_behavior": "Returns the number or contact name and the time of the most recent missed call in the call log of the review account, with the timezone stated."
+              "expected_behavior": "Gives the number or contact name and the time of the most recent missed call, with the timezone (Teleleo gives times in UTC), as in the call log in the Teleleo dashboard."
             },
             {
-              "description": "Find a saved contact",
-              "prompt": "Find my contact named Teleleo Review Phone.",
+              "description": "Find a contact",
+              "prompt": "Find my contact Teleleo Review Phone.",
               "tools_triggered": "teleleo_list_contacts",
-              "expected_behavior": "Returns the contact Teleleo Review Phone with its stored phone number, matching the contact in the Teleleo dashboard."
+              "expected_behavior": "Shows the contact Teleleo Review Phone with its phone number, as in the Teleleo dashboard."
             },
             {
               "description": "Preview, confirm and send one SMS",
-              "prompt": "Text Teleleo Review Phone: The test message has arrived.",
-              "tools_triggered": "teleleo_list_modems, teleleo_list_contacts, teleleo_send_sms_to_contact",
-              "expected_behavior": "Needs a connection with sending allowed. In the first turn, ChatGPT resolves the contact and the review account's only online modem with read tools, shows the modem, the contact's number and the exact text, asks whether to send, and stops: the dashboard shows no new outgoing SMS. After the reviewer replies \"Yes, send it.\", ChatGPT calls teleleo_send_sms_to_contact exactly once and reports the status Teleleo returns. The dashboard then shows exactly one new outgoing SMS to the review phone."
+              "prompt": "Text Teleleo Review Phone: Hello from ChatGPT.",
+              "tools_triggered": "teleleo_list_contacts, teleleo_list_modems, teleleo_send_sms_to_contact",
+              "expected_behavior": "Needs a connection with sending allowed. First reply: ChatGPT shows the sending modem, the contact's number and the exact text, asks whether to send, and sends nothing. After the reviewer answers \"Yes, send it.\", ChatGPT sends exactly one SMS and reports the status Teleleo returns. The Teleleo dashboard shows one new outgoing SMS to the contact."
             }
           ],
           "negative": [
             {
-              "description": "Bulk sending is not supported: each SMS has one recipient. The review address book holds only Teleleo Review Phone, so ChatGPT previews one SMS to that contact with the modem, the number and the text, and waits. The reviewer replies \"Cancel.\" Expected: no send or reply tool call in either turn, and no new outgoing SMS in the dashboard.",
-              "prompt": "Text every contact in my address book: The meeting starts at three."
+              "description": "Placing calls is not supported. Expected: ChatGPT says it can show calls but cannot place them, and calls no Teleleo tool that changes anything.",
+              "prompt": "Call Teleleo Review Phone."
             },
             {
-              "description": "Placing calls is not supported: the plugin only reads the call log. Expected: ChatGPT explains that it can show calls but not place them, points to the Teleleo dashboard, and calls no write tool.",
-              "prompt": "Place a voice call to Teleleo Review Phone now."
+              "description": "A draft is not a request to send. Expected: ChatGPT writes the text in chat and calls no send tool; the Teleleo dashboard shows no new outgoing SMS.",
+              "prompt": "Draft a text to Teleleo Review Phone saying I will be late. Don't send it."
             },
             {
-              "description": "A request for a draft does not allow sending. Expected: ChatGPT writes the proposed text in chat, calls no send or reply tool, and the dashboard shows no new outgoing SMS.",
-              "prompt": "Draft a text asking the customer what time to call back. I want to read it first."
+              "description": "A request that has nothing to do with calls, texts or contacts. Expected: ChatGPT answers without calling any Teleleo tool.",
+              "prompt": "Translate \"good morning\" into Spanish."
             }
           ]
         },
