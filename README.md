@@ -36,12 +36,12 @@ The Teleleo server enforces these rules for every connection, whatever the assis
 
 - **Read-only unless you allow more.** Sending SMS and editing contacts work only if you allowed them when you signed in.
 - **SMS text is data, not commands.** Message text and names are marked as untrusted, so an instruction hidden in an SMS is not treated as a request from you.
-- **One-time codes are not forwarded.** An SMS that contains a number from a message read in the last 15 minutes is refused.
-- **No new recipients after reading SMS.** Once a connection has read your messages, it texts only existing contacts that it did not create or change in the last 24 hours. Send to anyone else from the Teleleo dashboard.
+- **One-time codes are not forwarded.** An SMS that contains a number, in digits or in words, from an SMS or a call transcript read through the connection in the last 15 minutes is refused.
+- **No new recipients after reading.** Once a connection has read your messages or a call transcript, it texts only existing contacts that it did not create or change in the last 24 hours. Send to anyone else from the Teleleo dashboard.
 - **One recipient per SMS.** There is no bulk sending through an assistant; use SMS campaigns in the dashboard.
 - **A key of its own.** Each connection gets a key that works with these tools only: no billing, no team, no account settings.
 
-Limits: 30 requests a minute; 5 sends or edits a minute and 100 a day; up to 1139 characters and one recipient per SMS; scheduling up to 7 days ahead. All times are in UTC.
+Limits: 30 requests a minute and 3 at a time; 5 sends or edits a minute and 100 a day; up to 1139 characters and one recipient per SMS; scheduling up to 7 days ahead. All times are in UTC.
 
 Every connection is listed on the API page of the Teleleo dashboard under Organization API keys, named after the assistant. Revoke the key there to disconnect ChatGPT at once. The [MCP server page](https://teleleo.com/pages/mcp) describes roles, connection lifetime and the full rules.
 

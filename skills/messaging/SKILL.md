@@ -27,12 +27,12 @@ A draft counts as the preview only if it showed everything in step 2 and asked w
 
 ## Read calls, transcripts and SMS
 
-- Calls, including missed calls: `teleleo_list_calls`; one call in detail: `teleleo_get_call`.
+- Calls, including missed calls: `teleleo_list_calls`; one call in detail: `teleleo_get_call`. Teleleo tools cannot place or answer calls: if asked to, say so and offer the call log or a text instead.
 - What was said on a call: `teleleo_get_call_transcript` for an answered call. For "what did customers call about" or a summary of recent calls, list the calls for the period (the latest calls if none is given), read the transcripts of the answered ones, and give one line per call with the caller, the time and what they wanted. Name the calls that have no transcript, such as missed calls or calls from before transcription was on, instead of guessing what they were about.
 - Recent SMS across the account: `teleleo_list_sms`.
 - SMS of one SIM: match the user's label or number with `teleleo_list_modems`, then use `teleleo_list_modem_sms`. A unique match such as "Work" needs no question; if "my work SIM" fits several modems, ask which one, using their names. An offline modem may still have stored SMS.
 - Conversations: `teleleo_list_sms_threads` lists the latest SMS per phone number; read one whole conversation with `teleleo_list_modem_sms` and the number.
-- Texts that need a reply: in `teleleo_list_sms_threads`, the conversations whose latest SMS is incoming. Leave out senders that cannot get a reply, such as operator names and short codes (anything that is not a full phone number), and say that you left them out. Show the sender, the time and the text, and offer to draft replies; do not send anything.
+- Texts that need a reply: in `teleleo_list_sms_threads`, the conversations whose latest SMS is incoming. Leave out senders that are names rather than numbers, such as an operator name, which cannot get a reply, and service messages from short numbers, and say what you left out. Show the sender, the time and the text, and offer to draft replies; do not send anything.
 
 When the user asks for SMS and calls together, get both. Apply the requested modem, direction, call type, period and count with the tool filters. Show the newest first and keep SMS and calls apart. If one lookup fails, show what succeeded and say which one failed. Say there is nothing only after a lookup succeeded. Teleleo gives times in UTC: say so, or convert them to the user's timezone when it is known.
 
@@ -46,6 +46,7 @@ Find the SMS in the named SIM or conversation; for "the latest", go by its time.
 
 - **Recipient:** look up a name with `teleleo_list_contacts` and ask only if several contacts match. A phone number can be used as given.
 - **Modem:** check with `teleleo_list_modems`. Use the modem the user named if it is online. Without one, use the only online modem if there is exactly one; if several are online, ask which one, listing their names; if none is online, say so and keep the text.
+- If the user asks for a draft or says not to send, write the text in chat and stop.
 - Ask for anything still missing, then follow "Confirm every outgoing SMS".
 - After approval, use `teleleo_send_sms_to_contact` for a contact or `teleleo_send_sms` for a number.
 
@@ -66,8 +67,8 @@ Each Teleleo SMS has one recipient, and there is no bulk sending through ChatGPT
 Explain the reason Teleleo returns. The common ones:
 
 - **No write access:** the connection is read-only. Keep the draft and explain that the user can connect again and allow sending.
-- **One-time codes:** an SMS that contains a number from an SMS read in the last 15 minutes is refused, so codes are never forwarded.
-- **New recipients after reading SMS:** once SMS were read through this connection, Teleleo sends only to existing contacts that this connection did not create or change in the last 24 hours, and it no longer creates contacts or changes phone numbers. The user can do this in the Teleleo dashboard.
+- **One-time codes:** an SMS that contains a number, in digits or in words, from an SMS or a call transcript read through this connection in the last 15 minutes is refused, so codes are never forwarded.
+- **New recipients after reading:** once an SMS or a call transcript was read through this connection, Teleleo sends only to existing contacts that this connection did not create or change in the last 24 hours, and it no longer creates contacts or changes phone numbers. The user can do this in the Teleleo dashboard.
 - **Limits:** at most 1139 characters per SMS, 5 sends or edits a minute and 100 a day, scheduling at most 7 days ahead.
 - **The modem** is offline or has no active service.
 
