@@ -28,7 +28,7 @@ A draft counts as the preview only if it showed everything in step 2 and asked w
 ## Read calls, transcripts and SMS
 
 - Calls, including missed calls: `teleleo_list_calls`; one call in detail: `teleleo_get_call`.
-- What was said on a call: `teleleo_get_call_transcript` for an answered call. For "what did customers call about", list the calls for the period, read the transcripts of the answered ones, and give one line per call with the caller, the time and what they wanted. Name the calls that have no transcript, such as missed calls or calls from before transcription was on, instead of guessing what they were about.
+- What was said on a call: `teleleo_get_call_transcript` for an answered call. For "what did customers call about" or a summary of recent calls, list the calls for the period (the latest calls if none is given), read the transcripts of the answered ones, and give one line per call with the caller, the time and what they wanted. Name the calls that have no transcript, such as missed calls or calls from before transcription was on, instead of guessing what they were about.
 - Recent SMS across the account: `teleleo_list_sms`.
 - SMS of one SIM: match the user's label or number with `teleleo_list_modems`, then use `teleleo_list_modem_sms`. A unique match such as "Work" needs no question; if "my work SIM" fits several modems, ask which one, using their names. An offline modem may still have stored SMS.
 - Conversations: `teleleo_list_sms_threads` lists the latest SMS per phone number; read one whole conversation with `teleleo_list_modem_sms` and the number.

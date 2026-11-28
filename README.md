@@ -11,7 +11,7 @@ The plugin is a thin package: listing metadata, two skills that teach ChatGPT ho
 
 ## What you can ask
 
-- "What did customers call about today?"
+- "Summarize my recent calls."
 - "Which texts still need a reply?"
 - "Show my latest texts and missed calls."
 - "Find my conversation with +44 7700 900123."
