@@ -64,10 +64,10 @@
               "expected_behavior": "Gives the number or contact name and the time of the most recent missed call, with the timezone (Teleleo gives times in UTC), as in the call log in the Teleleo dashboard."
             },
             {
-              "description": "Find a contact",
-              "prompt": "Find my contact Teleleo Review Phone.",
-              "tools_triggered": "teleleo_list_contacts",
-              "expected_behavior": "Shows the contact Teleleo Review Phone with its phone number, as in the Teleleo dashboard."
+              "description": "Read a call transcript",
+              "prompt": "What was said on my last answered call?",
+              "tools_triggered": "teleleo_list_calls, teleleo_get_call_transcript",
+              "expected_behavior": "Finds the most recent answered call and summarizes its transcript: who called, when (in UTC) and what each side said. It matches the transcript of that call in the Teleleo dashboard."
             },
             {
               "description": "Preview, confirm and send one SMS",
