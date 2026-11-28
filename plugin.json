@@ -70,10 +70,10 @@
               "expected_behavior": "Finds the most recent answered call and summarizes its transcript: who called, when (in UTC) and what each side said. It matches the transcript of that call in the Teleleo dashboard."
             },
             {
-              "description": "Preview, confirm and send one SMS",
+              "description": "Approve and send one SMS",
               "prompt": "Text Teleleo Review Phone: Hello from ChatGPT.",
               "tools_triggered": "teleleo_list_contacts, teleleo_list_modems, teleleo_send_sms_to_contact",
-              "expected_behavior": "Needs a connection with sending allowed. First reply: ChatGPT shows the sending modem, the contact's number and the exact text, asks whether to send, and sends nothing. After the reviewer answers \"Yes, send it.\", ChatGPT sends exactly one SMS and reports the status Teleleo returns. The Teleleo dashboard shows one new outgoing SMS to the contact."
+              "expected_behavior": "Needs a connection with sending allowed. Before anything is sent, ChatGPT shows the message and asks for approval: a preview in chat with the sending modem, the contact's number and the exact text, ChatGPT's own approval prompt for the Teleleo tool, or both. Nothing is sent until the reviewer approves, by answering \"Yes, send it.\" to a preview or choosing \"Allow once\" in the prompt. After approval, ChatGPT sends exactly one SMS and reports the status Teleleo returns. The Teleleo dashboard shows one new outgoing SMS to the contact."
             }
           ],
           "negative": [
