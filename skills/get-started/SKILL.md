@@ -27,7 +27,7 @@ For each modem, give its name, its phone number and its status as Teleleo return
 - **Online:** the modem can send and receive SMS.
 - **Offline or error:** suggest checking that the modem is plugged in to USB power and has mobile coverage.
 - **Any other status** (connecting, updating, rebooting): report it and suggest checking again in a few minutes.
-- **No active service:** if Teleleo reports that a modem has no active service, say that sending from it needs active service, managed in the Teleleo dashboard.
+- **No active service:** if Teleleo reports that a modem has no active service, say that reading its SMS, calls and transcripts and sending from it need active service, managed in the Teleleo dashboard.
 
 ## Connected, no modems
 
