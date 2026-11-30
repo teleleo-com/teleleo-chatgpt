@@ -20,7 +20,7 @@ The plugin is a thin package: listing metadata, two skills that teach ChatGPT ho
 
 ## Get started
 
-You need a Teleleo account with a modem. Sending needs the modem online, an active SIM card and a Teleleo subscription or trial.
+You need a Teleleo account with a modem that has a Teleleo subscription or trial: without one, ChatGPT can list the modem but cannot read or send its messages and calls. Sending also needs the modem online and an active SIM card.
 
 1. In ChatGPT, open **Plugins**, find **Teleleo** and install it. If Teleleo is not listed for your workspace yet, add `https://mcp.teleleo.com/mcp` as a custom MCP server: the [connection guide](https://teleleo.com/pages/mcp) has the steps.
 2. Sign in to Teleleo in the browser window that opens. Choose the account that owns the modem, your personal account or an organization, and decide whether ChatGPT may send SMS and edit contacts. Reading is always included.

@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+### Changed
+
+- Reading the SMS, calls and call transcripts of a modem needs active service on it, as sending already did: the Teleleo server refuses both for a modem without it from 2 December 2026. The README and the `get-started` and `messaging` skills say so; the modem is still listed.
+
 ## [1.1.0] - 2026-11-28
 
 Ask what customers called about: ChatGPT now reads call transcripts, both sides of every answered call. Every text, reply and scheduled text is shown as a preview first and sent only after you confirm it in a separate message.

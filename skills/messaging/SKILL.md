@@ -70,6 +70,6 @@ Explain the reason Teleleo returns. The common ones:
 - **One-time codes:** an SMS that contains a number, in digits or in words, from an SMS or a call transcript read through this connection in the last 15 minutes is refused, so codes are never forwarded.
 - **New recipients after reading:** once an SMS or a call transcript was read through this connection, Teleleo sends only to existing contacts that this connection did not create or change in the last 24 hours, and it no longer creates contacts or changes phone numbers. The user can do this in the Teleleo dashboard.
 - **Limits:** at most 1139 characters per SMS, 5 sends or edits a minute and 100 a day, scheduling at most 7 days ahead.
-- **The modem** is offline or has no active service.
+- **The modem** is offline or has no active service. Without active service Teleleo refuses reading the SMS, calls and transcripts of that modem as well as sending from it; the modem itself is still listed.
 
 Report the actual result. Status 1 means the mobile network accepted the SMS, not that the phone received it. If the outcome is unclear, say so and check the outgoing SMS before considering another attempt: Teleleo has no duplicate check, so a repeated call sends the SMS again.
